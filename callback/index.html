@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok login · Ban Tin Cong Nghe Publisher</title><link rel="stylesheet" href="../style.css"></head>
+<body><h1 id="title">Kết nối TikTok</h1><p id="msg"></p><pre id="cmd" hidden></pre>
+<p><button id="copy" hidden>Copy</button></p>
+<script>
+// Shows the login result so the owner can send it to the Telegram bot. Nothing is sent from this page.
+const q = new URLSearchParams(location.search);
+const msg = document.getElementById('msg'), cmd = document.getElementById('cmd'), copy = document.getElementById('copy');
+if (q.get('error')) {
+  msg.textContent = 'TikTok báo lỗi: ' + q.get('error') + ' ' + (q.get('error_description') || '');
+} else if (q.get('code')) {
+  msg.textContent = 'Đăng nhập xong. Copy dòng dưới đây và gửi cho bot Telegram:';
+  cmd.textContent = '/tiktok ' + location.href;
+  cmd.hidden = copy.hidden = false;
+  copy.onclick = () => navigator.clipboard.writeText(cmd.textContent).then(() => { copy.textContent = 'Đã copy'; });
+} else {
+  msg.textContent = 'Trang này nhận kết quả đăng nhập TikTok. Mở link từ lệnh /tiktok login trên Telegram.';
+}
+</script></body></html>
